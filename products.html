@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTechConnectSA - iPhones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <!-- Logo -->
+  <a href="index.html" class="logo">
+    <img src="images/logo22.png" alt="iTechConnectSA Logo" style="height:40px;"> iTechConnectSA
+  </a>
+
+  <div class="header-right">
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="products.html">iPhones</a></li>
+        <li><a href="macbooks.html">MacBooks</a></li>
+        <li><a href="airpods.html">AirPods</a></li>
+        <li><a href="watches.html">Watches</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- 👤 Account Icon with dropdown -->
+    <div class="account-icon">
+      <img src="images/profile1.png" 
+           alt="Account" 
+           style="width:22px; height:22px; filter:invert(1); cursor:pointer;"
+           onclick="toggleAccountMenu()">
+
+      <div id="account-dropdown" class="account-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <!-- Login Form -->
+        <form method="POST" action="account.php">
+          <h4>Log In</h4>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="login">Log In</button>
+        </form>
+        <hr>
+
+        <!-- Signup Form -->
+        <form method="POST" action="account.php">
+          <h4>Register</h4>
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="signup">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+      <div id="cart-dropdown" class="cart-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <div id="cart-items"></div>
+
+        <!-- Delivery Options -->
+        <h4>Delivery</h4>
+        <div id="delivery-options">
+          <label><input type="radio" name="delivery" value="249"> Standard (3–7 days) – R249</label><br>
+          <label><input type="radio" name="delivery" value="349"> Next Day – R349</label>
+        </div>
+
+        <!-- Totals -->
+      <!-- Totals -->
+<p>Subtotal: <span id="subtotal">R0</span></p>
+<p id="delivery-text">Delivery: R0</p>
+<p class="total-line">Total: <span id="total">R0</span></p>
+
+
+      <!-- Checkout Form -->
+<h4>Checkout</h4>
+<form onsubmit="placeOrder(event)">
+  <h5>Delivery details</h5>
+  <input type="text" name="fullname" placeholder="Full Name" autocomplete="name" required><br>
+  <input type="text" name="address" placeholder="Delivery Address" autocomplete="street-address" required><br>
+  <input type="text" name="postal" placeholder="Postal Code" inputmode="numeric" pattern="[0-9]{4}" required><br>
+  <p class="demo-note">Demo store: no payment details are collected and no order is placed.</p>
+  <button type="submit">Place Demo Order</button>
+</form>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Products Section -->
+<section class="products">
+  <h1>iPhones</h1>
+
+  <!-- iPhone-only Search Bar -->
+ <form class="search-bar" onsubmit="searchIphones(event)" style="text-align:center; margin-bottom:20px;">
+    <input type="text" id="iphone-search" placeholder="Search iPhones..." required>
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="grid">
+
+
+    <!-- iPhone 13 -->
+    <div class="product-card">
+      <img src="images/iphone13.jpg" alt="iPhone 13">
+      <h2>iPhone 13</h2>
+      <label for="storage-iphone13">Storage:</label>
+      <select id="storage-iphone13" onchange="updateDisplayedPrice('iPhone 13', this.value, 'price-iphone13')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color13" value="Black"> Black</label>
+        <label><input type="radio" name="color13" value="White"> White</label>
+        <label><input type="radio" name="color13" value="Blue"> Blue</label>
+        <label><input type="radio" name="color13" value="Green"> Green</label>
+      </div>
+      <p id="price-iphone13">Price: R11,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 13 (Refurbished) -->
+    <div class="product-card">
+      <img src="images/iphone13ref.jpg" alt="iPhone 13 Refurbished">
+      <h2>iPhone 13 (Refurbished)</h2>
+      <label for="storage-iphone13ref">Storage:</label>
+      <select id="storage-iphone13ref" onchange="updateDisplayedPrice('iPhone 13 (Refurbished)', this.value, 'price-iphone13ref')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color13ref" value="Black"> Black</label>
+        <label><input type="radio" name="color13ref" value="White"> White</label>
+        <label><input type="radio" name="color13ref" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone13ref">Price: R9,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 13 Pro -->
+    <div class="product-card">
+      <img src="images/iphone13pro.jpg" alt="iPhone 13 Pro">
+      <h2>iPhone 13 Pro</h2>
+      <label for="storage-iphone13pro">Storage:</label>
+      <select id="storage-iphone13pro" onchange="updateDisplayedPrice('iPhone 13 Pro', this.value, 'price-iphone13pro')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color13pro" value="Black"> Black</label>
+        <label><input type="radio" name="color13pro" value="White"> White</label>
+        <label><input type="radio" name="color13pro" value="Blue"> Blue</label>
+        <label><input type="radio" name="color13pro" value="Gold"> Gold</label>
+      </div>
+      <p id="price-iphone13pro">Price: R13,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 13 Pro Max -->
+    <div class="product-card">
+      <img src="images/iphone13promax.jpg" alt="iPhone 13 Pro Max">
+      <h2>iPhone 13 Pro Max</h2>
+      <label for="storage-iphone13promax">Storage:</label>
+      <select id="storage-iphone13promax" onchange="updateDisplayedPrice('iPhone 13 Pro Max', this.value, 'price-iphone13promax')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color13promax" value="Black"> Black</label>
+        <label><input type="radio" name="color13promax" value="White"> White</label>
+        <label><input type="radio" name="color13promax" value="Blue"> Blue</label>
+        <label><input type="radio" name="color13promax" value="Gold"> Gold</label>
+      </div>
+      <p id="price-iphone13promax">Price: R14,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 14 -->
+    <div class="product-card">
+      <img src="images/iphone14.jpg" alt="iPhone 14">
+      <h2>iPhone 14</h2>
+      <label for="storage-iphone14">Storage:</label>
+      <select id="storage-iphone14" onchange="updateDisplayedPrice('iPhone 14', this.value, 'price-iphone14')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color14" value="Black"> Black</label>
+        <label><input type="radio" name="color14" value="White"> White</label>
+        <label><input type="radio" name="color14" value="Blue"> Blue</label>
+        <label><input type="radio" name="color14" value="Red"> Red</label>
+      </div>
+      <p id="price-iphone14">Price: R15,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 14 Pro -->
+    <div class="product-card">
+      <img src="images/iphone14pro.jpg" alt="iPhone 14 Pro">
+      <h2>iPhone 14 Pro</h2>
+      <label for="storage-iphone14pro">Storage:</label>
+      <select id="storage-iphone14pro" onchange="updateDisplayedPrice('iPhone 14 Pro', this.value, 'price-iphone14pro')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color14pro" value="Black"> Black</label>
+        <label><input type="radio" name="color14pro" value="White"> White</label>
+        <label><input type="radio" name="color14pro" value="Purple"> Purple</label>
+      </div>
+      <p id="price-iphone14pro">Price: R17,999</p>
+      <button>Add to Cart</button>
+    </div>
+	
+	<!-- iPhone 14 Pro (Refurbished) -->
+    <div class="product-card">
+      <img src="images/iphone14proref.jpg" alt="iPhone 14 Pro Refurbished">
+      <h2>iPhone 14 Pro (Refurbished)</h2>
+      <label for="storage-iphone14proref">Storage:</label>
+      <select id="storage-iphone14proref" onchange="updateDisplayedPrice('iPhone 14 Pro (Refurbished)', this.value, 'price-iphone14proref')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color14proref" value="Black"> Black</label>
+        <label><input type="radio" name="color14proref" value="White"> White</label>
+        <label><input type="radio" name="color14proref" value="Purple"> Purple</label>
+      </div>
+      <p id="price-iphone14proref">Price: R14,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 14 Pro Max -->
+    <div class="product-card">
+      <img src="images/iphone14promax.jpg" alt="iPhone 14 Pro Max">
+      <h2>iPhone 14 Pro Max</h2>
+      <label for="storage-iphone14promax">Storage:</label>
+      <select id="storage-iphone14promax" onchange="updateDisplayedPrice('iPhone 14 Pro Max', this.value, 'price-iphone14promax')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color14promax" value="Black"> Black</label>
+        <label><input type="radio" name="color14promax" value="White"> White</label>
+        <label><input type="radio" name="color14promax" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone14promax">Price: R18,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 15 -->
+    <div class="product-card">
+      <img src="images/iphone15.jpg" alt="iPhone 15">
+      <h2>iPhone 15</h2>
+      <label for="storage-iphone15">Storage:</label>
+      <select id="storage-iphone15" onchange="updateDisplayedPrice('iPhone 15', this.value, 'price-iphone15')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color15" value="Black"> Black</label>
+        <label><input type="radio" name="color15" value="White"> White</label>
+        <label><input type="radio" name="color15" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone15">Price: R16,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 15 (Refurbished) -->
+    <div class="product-card">
+      <img src="images/iphone15ref.jpg" alt="iPhone 15 Refurbished">
+      <h2>iPhone 15 (Refurbished)</h2>
+      <label for="storage-iphone15ref">Storage:</label>
+      <select id="storage-iphone15ref" onchange="updateDisplayedPrice('iPhone 15 (Refurbished)', this.value, 'price-iphone15ref')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color15ref" value="Black"> Black</label>
+        <label><input type="radio" name="color15ref" value="White"> White</label>
+        <label><input type="radio" name="color15ref" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone15ref">Price: R13,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 15 Pro -->
+    <div class="product-card">
+      <img src="images/iphone15pro.jpg" alt="iPhone 15 Pro">
+      <h2>iPhone 15 Pro</h2>
+      <label for="storage-iphone15pro">Storage:</label>
+      <select id="storage-iphone15pro" onchange="updateDisplayedPrice('iPhone 15 Pro', this.value, 'price-iphone15pro')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color15pro" value="Black"> Black</label>
+        <label><input type="radio" name="color15pro" value="White"> White</label>
+        <label><input type="radio" name="color15pro" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone15pro">Price: R18,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 15 Pro (Refurbished) -->
+    <div class="product-card">
+      <img src="images/iphone15proref.jpg" alt="iPhone 15 Pro Refurbished">
+      <h2>iPhone 15 Pro (Refurbished)</h2>
+      <label for="storage-iphone15proref">Storage:</label>
+      <select id="storage-iphone15proref" onchange="updateDisplayedPrice('iPhone 15 Pro (Refurbished)', this.value, 'price-iphone15proref')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color15proref" value="Black"> Black</label>
+        <label><input type="radio" name="color15proref" value="White"> White</label>
+        <label><input type="radio" name="color15proref" value="Silver"> Silver</label>
+      </div>
+      <p id="price-iphone15proref">Price: R15,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 15 Pro Max -->
+    <div class="product-card">
+      <img src="images/iphone15promax.jpg" alt="iPhone 15 Pro Max">
+      <h2>iPhone 15 Pro Max</h2>
+      <label for="storage-iphone15promax">Storage:</label>
+      <select id="storage-iphone15promax" onchange="updateDisplayedPrice('iPhone 15 Pro Max', this.value, 'price-iphone15promax')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color15promax" value="Black"> Black</label>
+        <label><input type="radio" name="color15promax" value="White"> White</label>
+        <label><input type="radio" name="color15promax" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone15promax">Price: R19,999</p>
+      <button>Add to Cart</button>
+    </div>
+	
+	    <!-- iPhone 16 -->
+    <div class="product-card">
+      <img src="images/iphone16.jpg" alt="iPhone 16">
+      <h2>iPhone 16</h2>
+      <label for="storage-iphone16">Storage:</label>
+      <select id="storage-iphone16" onchange="updateDisplayedPrice('iPhone 16', this.value, 'price-iphone16')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color16" value="Black"> Black</label>
+        <label><input type="radio" name="color16" value="White"> White</label>
+        <label><input type="radio" name="color16" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone16">Price: R17,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 16 Pro -->
+    <div class="product-card">
+      <img src="images/iphone16pro.jpg" alt="iPhone 16 Pro">
+      <h2>iPhone 16 Pro</h2>
+      <label for="storage-iphone16pro">Storage:</label>
+      <select id="storage-iphone16pro" onchange="updateDisplayedPrice('iPhone 16 Pro', this.value, 'price-iphone16pro')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color16pro" value="Black"> Black</label>
+        <label><input type="radio" name="color16pro" value="White"> White</label>
+        <label><input type="radio" name="color16pro" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone16pro">Price: R19,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 16 Pro Max -->
+    <div class="product-card">
+      <img src="images/iphone16promax.jpg" alt="iPhone 16 Pro Max">
+      <h2>iPhone 16 Pro Max</h2>
+      <label for="storage-iphone16promax">Storage:</label>
+      <select id="storage-iphone16promax" onchange="updateDisplayedPrice('iPhone 16 Pro Max', this.value, 'price-iphone16promax')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color16promax" value="Black"> Black</label>
+        <label><input type="radio" name="color16promax" value="White"> White</label>
+        <label><input type="radio" name="color16promax" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone16promax">Price: R20,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 17 -->
+    <div class="product-card">
+      <img src="images/iphone17.jpg" alt="iPhone 17">
+      <h2>iPhone 17</h2>
+      <label for="storage-iphone17">Storage:</label>
+      <select id="storage-iphone17" onchange="updateDisplayedPrice('iPhone 17', this.value, 'price-iphone17')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color17" value="Black"> Black</label>
+        <label><input type="radio" name="color17" value="White"> White</label>
+        <label><input type="radio" name="color17" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone17">Price: R18,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 17 Pro -->
+    <div class="product-card">
+      <img src="images/iphone17pro.jpg" alt="iPhone 17 Pro">
+      <h2>iPhone 17 Pro</h2>
+      <label for="storage-iphone17pro">Storage:</label>
+      <select id="storage-iphone17pro" onchange="updateDisplayedPrice('iPhone 17 Pro', this.value, 'price-iphone17pro')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color17pro" value="Black"> Black</label>
+        <label><input type="radio" name="color17pro" value="White"> White</label>
+        <label><input type="radio" name="color17pro" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone17pro">Price: R20,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- iPhone 17 Pro Max -->
+    <div class="product-card">
+      <img src="images/iphone17promax.jpg" alt="iPhone 17 Pro Max">
+      <h2>iPhone 17 Pro Max</h2>
+      <label for="storage-iphone17promax">Storage:</label>
+      <select id="storage-iphone17promax" onchange="updateDisplayedPrice('iPhone 17 Pro Max', this.value, 'price-iphone17promax')">
+        <option value="128">128GB</option>
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+      </select>
+      <label>Color:</label>
+      <div class="colors">
+        <label><input type="radio" name="color17promax" value="Black"> Black</label>
+        <label><input type="radio" name="color17promax" value="White"> White</label>
+        <label><input type="radio" name="color17promax" value="Blue"> Blue</label>
+      </div>
+      <p id="price-iphone17promax">Price: R21,999</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 iTechConnectSA. All Rights Reserved.</p>
+  <p>Address: Alexandra, Johannesburg | Phone: <a href="tel:+27723718137">072 371 8137</a> | Email: <a href="mailto:tiyaniharmony@gmail.com">tiyaniharmony@gmail.com</a> | Facebook: Harmony Manganyi</p>
+  
+  <p class="demo-note">Demo store built for a university portfolio. No real orders or payments are processed.</p>
+</footer>
+
+
+
+  <p id="no-results" style="display:none; text-align:center; margin-top:20px;">No results found.</p>
+</section>
+
+
+
+<!-- ✅ Add this script here -->
+<script>
+function searchIphones(event) {
+  event.preventDefault(); // stop page reload
+  const input = document.getElementById("iphone-search").value.toLowerCase();
+  const cards = document.querySelectorAll(".product-card");
+  let found = false;
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (input.trim() === "" || text.includes(input)) {
+      card.style.display = "block";
+      found = true;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("no-results").style.display = found ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

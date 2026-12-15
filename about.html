@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTechConnectSA - About Us</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <!-- Logo -->
+  <a href="index.html" class="logo">
+    <img src="images/logo22.png" alt="iTechConnectSA Logo" style="height:40px;"> iTechConnectSA
+  </a>
+
+  <div class="header-right">
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">iPhones</a></li>
+        <li><a href="macbooks.html">MacBooks</a></li>
+        <li><a href="airpods.html">AirPods</a></li>
+        <li><a href="watches.html">Watches</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- 👤 Account Icon with dropdown -->
+    <div class="account-icon">
+      <img src="images/profile1.png" 
+           alt="Account" 
+           style="width:22px; height:22px; filter:invert(1); cursor:pointer;"
+           onclick="toggleAccountMenu()">
+
+      <div id="account-dropdown" class="account-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <!-- Login Form -->
+        <form method="POST" action="account.php">
+          <h4>Log In</h4>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="login">Log In</button>
+        </form>
+        <hr>
+        <!-- Signup Form -->
+        <form method="POST" action="account.php">
+          <h4>Register</h4>
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="signup">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+      <div id="cart-dropdown" class="cart-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <div id="cart-items"></div>
+
+        <!-- Delivery Options -->
+        <h4>Delivery</h4>
+        <div id="delivery-options">
+          <label><input type="radio" name="delivery" value="249"> Standard (3–7 days) – R249</label><br>
+          <label><input type="radio" name="delivery" value="349"> Next Day – R349</label>
+        </div>
+
+        <!-- Totals -->
+        <p>Subtotal: <span id="subtotal">R0</span></p>
+        <p id="delivery-text">Delivery: R0</p>
+        <p class="total-line">Total: <span id="total">R0</span></p>
+
+        <!-- Checkout Form -->
+        <h4>Checkout</h4>
+        <form onsubmit="placeOrder(event)">
+  <h5>Delivery details</h5>
+  <input type="text" name="fullname" placeholder="Full Name" autocomplete="name" required><br>
+  <input type="text" name="address" placeholder="Delivery Address" autocomplete="street-address" required><br>
+  <input type="text" name="postal" placeholder="Postal Code" inputmode="numeric" pattern="[0-9]{4}" required><br>
+  <p class="demo-note">Demo store: no payment details are collected and no order is placed.</p>
+  <button type="submit">Place Demo Order</button>
+</form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- About Us Section -->
+<section class="about-hero">
+  <div class="about-overlay">
+    <h1>About iTechConnectSA</h1>
+    <p class="tagline">Connecting South Africa with Apple Technology Since 2025</p>
+  </div>
+</section>
+
+<section class="about-content">
+  <div class="container">
+    <h2>Our Story</h2>
+    <p>
+      iTechConnectSA was founded in <strong>2025</strong> in Gauteng, South Africa, with a simple vision:
+      to make Apple technology more accessible. What started as a small project has grown into a trusted
+      online store, offering iPhones, MacBooks, AirPods, and Watches nationwide.
+    </p>
+
+    <h2>Our Mission</h2>
+    <p>
+      Our mission is to empower South Africans with cutting‑edge Apple devices that help them learn, work,
+      and create. We believe technology should be simple, reliable, and within reach for everyone.
+    </p>
+
+    <h2>Our Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Authenticity</h3>
+        <p>Genuine Apple products, with refurbished items clearly labelled.</p>
+      </div>
+      <div class="value-card">
+        <h3>Customer First</h3>
+        <p>Every order, every customer, every time.</p>
+      </div>
+      <div class="value-card">
+        <h3>Innovation</h3>
+        <p>Always improving our store and services.</p>
+      </div>
+      <div class="value-card">
+        <h3>Trust</h3>
+        <p>Transparent pricing, a simple checkout and reliable delivery.</p>
+      </div>
+    </div>
+ 
+    <h2>Our Vision</h2>
+    <p>
+      Our vision is to become South Africa’s go‑to hub for Apple technology — a place where individuals,
+      families, and businesses can confidently shop for the latest devices, knowing they will receive
+      quality, value, and support.
+    </p>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 iTechConnectSA. All Rights Reserved.</p>
+  <p>Address: Alexandra, Johannesburg | Phone: <a href="tel:+27723718137">072 371 8137</a> | Email: <a href="mailto:tiyaniharmony@gmail.com">tiyaniharmony@gmail.com</a> | Facebook: Harmony Manganyi</p>
+  
+  <p class="demo-note">Demo store built for a university portfolio. No real orders or payments are processed.</p>
+</footer>
+
+
+</body>
+</html>

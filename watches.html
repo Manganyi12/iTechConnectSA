@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTechConnectSA - Watches</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="images/logo22.png" alt="iTechConnectSA Logo" style="height:40px;"> iTechConnectSA
+    </a>
+
+    <div class="header-right">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">iPhones</a></li>
+          <li><a href="macbooks.html">MacBooks</a></li>
+          <li><a href="airpods.html">AirPods</a></li>
+          <li><a class="active" href="watches.html">Watches</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- 👤 Account Icon with dropdown -->
+      <div class="account-icon">
+        <img src="images/profile1.png"
+             alt="Account"
+             style="width:22px; height:22px; filter:invert(1); cursor:pointer;"
+             onclick="toggleAccountMenu()">
+
+        <div id="account-dropdown" class="account-dropdown" onclick="event.stopPropagation();" style="display:none;">
+          <!-- Login Form -->
+          <form method="POST" action="account.php">
+            <h4>Log In</h4>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" name="login">Log In</button>
+          </form>
+          <hr>
+          <!-- Signup Form -->
+          <form method="POST" action="account.php">
+            <h4>Register</h4>
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" name="signup">Create Account</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 🛒 Cart Icon -->
+      <div class="cart-icon" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+        <div id="cart-dropdown" class="cart-dropdown" onclick="event.stopPropagation();" style="display:none;">
+          <div id="cart-items"></div>
+
+          <!-- Delivery Options -->
+          <h4>Delivery</h4>
+          <div id="delivery-options">
+            <label><input type="radio" name="delivery" value="249"> Standard (3–7 days) – R249</label><br>
+            <label><input type="radio" name="delivery" value="349"> Next Day – R349</label>
+          </div>
+
+          <!-- Totals -->
+          <p>Subtotal: <span id="subtotal">R0</span></p>
+          <p id="delivery-text">Delivery: R0</p>
+          <p class="total-line">Total: <span id="total">R0</span></p>
+
+          <!-- Checkout Form -->
+          <h4>Checkout</h4>
+          <form onsubmit="placeOrder(event)">
+  <h5>Delivery details</h5>
+  <input type="text" name="fullname" placeholder="Full Name" autocomplete="name" required><br>
+  <input type="text" name="address" placeholder="Delivery Address" autocomplete="street-address" required><br>
+  <input type="text" name="postal" placeholder="Postal Code" inputmode="numeric" pattern="[0-9]{4}" required><br>
+  <p class="demo-note">Demo store: no payment details are collected and no order is placed.</p>
+  <button type="submit">Place Demo Order</button>
+</form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products Section -->
+  <section class="products">
+    <h1>Apple Watch</h1>
+
+    <!-- 🔍 Watches search bar -->
+<form class="search-bar" onsubmit="searchWatches(event)" style="text-align:center; margin-bottom:20px;">
+  <input type="text" id="watch-search" placeholder="Search SE / Series 9 / Ultra 2...">
+  <button type="submit">Search</button>
+</form>
+
+    <div class="grid">
+<p id="no-results" style="display:none; text-align:center; margin-top:20px;">No results found.</p>
+
+      <!-- Watch SE -->
+      <div class="product-card">
+        <img src="images/watchse.jpg" alt="Watch SE">
+        <h2>Apple Watch SE</h2>
+        <p>Price: R5,500</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <!-- Series 9 -->
+      <div class="product-card">
+        <img src="images/series9.jpg" alt="Series 9">
+        <h2>Apple Watch Series 9</h2>
+        <p>Price: R9,500</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <!-- Ultra 2 -->
+      <div class="product-card">
+        <img src="images/ultra2.jpg" alt="Ultra 2">
+        <h2>Apple Watch Ultra 2</h2>
+        <p>Price: R15,900</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+ 
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 iTechConnectSA. All Rights Reserved.</p>
+  <p>Address: Alexandra, Johannesburg | Phone: <a href="tel:+27723718137">072 371 8137</a> | Email: <a href="mailto:tiyaniharmony@gmail.com">tiyaniharmony@gmail.com</a> | Facebook: Harmony Manganyi</p>
+  
+  <p class="demo-note">Demo store built for a university portfolio. No real orders or payments are processed.</p>
+</footer>
+
+
+
+  <!-- Page Scripts  -->
+  <script>
+    function searchWatches() {
+      const input = document.getElementById("watch-search").value.toLowerCase();
+      const cards = document.querySelectorAll("._watchCard");
+      let found = false;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(input) && input.trim() !== "") {
+          card.style.display = "block";
+          found = true;
+        } else if (input.trim() === "") {
+          card.style.display = "block"; 
+          found = true;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      document.getElementById("no-results").style.display = found ? "none" : "block";
+    }
+  </script>
+
+<script>
+function searchWatches(event) {
+  if (event) event.preventDefault(); // stop page reload if form submitted
+  const input = document.getElementById("watch-search").value.toLowerCase();
+  const cards = document.querySelectorAll(".product-card");
+  let found = false;
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (input.trim() === "" || text.includes(input)) {
+      card.style.display = "block";
+      found = true;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("no-results").style.display = found ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

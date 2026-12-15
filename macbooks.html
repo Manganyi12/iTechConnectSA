@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTechConnectSA - MacBooks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <!-- Logo -->
+  <a href="index.html" class="logo">
+    <img src="images/logo22.png" alt="iTechConnectSA Logo" style="height:40px;"> iTechConnectSA
+  </a>
+
+  <div class="header-right">
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">iPhones</a></li>
+        <li><a class="active" href="macbooks.html">MacBooks</a></li>
+        <li><a href="airpods.html">AirPods</a></li>
+        <li><a href="watches.html">Watches</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- 👤 Account Icon with dropdown -->
+    <div class="account-icon">
+      <img src="images/profile1.png" 
+           alt="Account" 
+           style="width:22px; height:22px; filter:invert(1); cursor:pointer;"
+           onclick="toggleAccountMenu()">
+
+      <div id="account-dropdown" class="account-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <!-- Login Form -->
+        <form method="POST" action="account.php">
+          <h4>Log In</h4>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="login">Log In</button>
+        </form>
+        <hr>
+
+        <!-- Signup Form -->
+        <form method="POST" action="account.php">
+          <h4>Register</h4>
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="signup">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+      <div id="cart-dropdown" class="cart-dropdown" onclick="event.stopPropagation();" style="display:none;">
+        <div id="cart-items"></div>
+
+        <!-- Delivery Options -->
+        <h4>Delivery</h4>
+        <div id="delivery-options">
+          <label><input type="radio" name="delivery" value="249"> Standard (3–7 days) – R249</label><br>
+          <label><input type="radio" name="delivery" value="349"> Next Day – R349</label>
+        </div>
+
+        <!-- Totals -->
+        <p>Subtotal: <span id="subtotal">R0</span></p>
+        <p id="delivery-text">Delivery: R0</p>
+        <p class="total-line">Total: <span id="total">R0</span></p>
+
+        <!-- Checkout Form -->
+        <h4>Checkout</h4>
+        <form onsubmit="placeOrder(event)">
+  <h5>Delivery details</h5>
+  <input type="text" name="fullname" placeholder="Full Name" autocomplete="name" required><br>
+  <input type="text" name="address" placeholder="Delivery Address" autocomplete="street-address" required><br>
+  <input type="text" name="postal" placeholder="Postal Code" inputmode="numeric" pattern="[0-9]{4}" required><br>
+  <p class="demo-note">Demo store: no payment details are collected and no order is placed.</p>
+  <button type="submit">Place Demo Order</button>
+</form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Products Section -->
+<section class="products">
+  <h1>MacBooks</h1>
+
+  <!-- 🔍 MacBook-only Search Bar -->
+  <form class="search-bar" onsubmit="searchMacbooks(event)" style="text-align:center; margin-bottom:20px;">
+  <input type="text" id="macbook-search" placeholder="Search MacBooks...">
+  <button type="submit">Search</button>
+</form>
+
+  <div class="grid">
+<p id="no-results" style="display:none; text-align:center; margin-top:20px;">No results found.</p>
+
+
+    <!-- MacBook Air 13 M2 -->
+    <div class="product-card">
+      <img src="images/air13m2.jpg" alt="MacBook Air 13 M2">
+      <h2>MacBook Air 13 M2</h2>
+      <label>SSD:</label>
+      <select onchange="updateDisplayedPrice('MacBook Air 13 M2', this.value, 'price-air13m2')">
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+        <option value="1024">1TB</option>
+        <option value="2048">2TB</option>
+      </select>
+      <label>RAM:</label>
+      <select>
+        <option>8GB</option><option>16GB</option><option>24GB</option>
+      </select>
+      <label>Color:</label>
+      <select>
+        <option>Silver</option><option>Space Grey</option><option>Starlight</option>
+      </select>
+      <p id="price-air13m2">Price: R18,000</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- MacBook Pro 14 M3 -->
+    <div class="product-card">
+      <img src="images/pro14m3.jpg" alt="MacBook Pro 14 M3">
+      <h2>MacBook Pro 14 M3</h2>
+      <label>SSD:</label>
+      <select onchange="updateDisplayedPrice('MacBook Pro 14 M3', this.value, 'price-pro14m3')">
+        <option value="512">512GB</option>
+        <option value="1024">1TB</option>
+        <option value="2048">2TB</option>
+      </select>
+      <label>RAM:</label>
+      <select>
+        <option>16GB</option><option>24GB</option><option>32GB</option>
+      </select>
+      <label>Color:</label>
+      <select>
+        <option>Silver</option><option>Space Black</option>
+      </select>
+      <p id="price-pro14m3">Price: R36,000</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- MacBook Air 15 M2 -->
+    <div class="product-card">
+      <img src="images/air15m2.jpg" alt="MacBook Air 15 M2">
+      <h2>MacBook Air 15 M2</h2>
+      <label>SSD:</label>
+      <select onchange="updateDisplayedPrice('MacBook Air 15 M2', this.value, 'price-air15m2')">
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+        <option value="1024">1TB</option>
+      </select>
+      <label>RAM:</label>
+      <select>
+        <option>8GB</option><option>16GB</option>
+      </select>
+      <label>Color:</label>
+      <select>
+        <option>Silver</option><option>Space Grey</option><option>Midnight</option>
+      </select>
+      <p id="price-air15m2">Price: R22,000</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- MacBook Pro 16 M3 -->
+    <div class="product-card">
+      <img src="images/pro16m3.jpg" alt="MacBook Pro 16 M3">
+      <h2>MacBook Pro 16 M3</h2>
+      <label>SSD:</label>
+      <select onchange="updateDisplayedPrice('MacBook Pro 16 M3', this.value, 'price-pro16m3')">
+        <option value="512">512GB</option>
+        <option value="1024">1TB</option>
+        <option value="2048">2TB</option>
+        <option value="4096">4TB</option>
+      </select>
+      <label>RAM:</label>
+      <select>
+        <option>16GB</option><option>32GB</option><option>64GB</option>
+      </select>
+      <label>Color:</label>
+      <select>
+        <option>Silver</option><option>Space Black</option>
+      </select>
+      <p id="price-pro16m3">Price: R45,000</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- MacBook Pro 13 M2 -->
+    <div class="product-card">
+      <img src="images/pro13m2.jpg" alt="MacBook Pro 13 M2">
+      <h2>MacBook Pro 13 M2</h2>
+      <label>SSD:</label>
+      <select onchange="updateDisplayedPrice('MacBook Pro 13 M2', this.value, 'price-pro13m2')">
+        <option value="256">256GB</option>
+        <option value="512">512GB</option>
+        <option value="1024">1TB</option>
+      </select>
+      <label>RAM:</label>
+      <select>
+        <option>8GB</option><option>16GB</option>
+      </select>
+      <label>Color:</label>
+      <select>
+        <option>Silver</option><option>Space Grey</option>
+      </select>
+      <p id="price-pro13m2">Price: R25,000</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 iTechConnectSA. All Rights Reserved.</p>
+  <p>Address: Alexandra, Johannesburg | Phone: <a href="tel:+27723718137">072 371 8137</a> | Email: <a href="mailto:tiyaniharmony@gmail.com">tiyaniharmony@gmail.com</a> | Facebook: Harmony Manganyi</p>
+  
+  <p class="demo-note">Demo store built for a university portfolio. No real orders or payments are processed.</p>
+</footer>
+
+<script>
+function searchMacbooks(event) {
+  event.preventDefault(); // stop page reload
+  const input = document.getElementById("macbook-search").value.toLowerCase();
+  const cards = document.querySelectorAll(".product-card");
+  let found = false;
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (input.trim() === "" || text.includes(input)) {
+      card.style.display = "block";
+      found = true;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("no-results").style.display = found ? "none" : "block";
+}
+</script>
+
+
+</body>
+</html>
